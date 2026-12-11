@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueClip</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="note-modal.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="logo">B</div><div><h1>BlueClip</h1><span>你的剪贴板历史</span></div></div>
+      <div class="top-actions"><button id="retentionBtn" class="soft-btn">保留 7 天⌄</button><button id="clearBtn" class="danger-btn">清空普通历史</button></div>
+    </header>
+    <main>
+      <section class="hero"><div><p class="eyebrow">RECENT CLIPS</p><h2>随时找回你复制过的内容</h2><p class="sub">文字和图片会自动出现在这里，点击即可重新复制。</p></div><div class="status"><i></i>正在监听剪贴板</div></section>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" placeholder="搜索历史内容..." /></label><div class="filters"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="text">文字</button><button class="filter" data-filter="image">图片</button></div></div>
+      <section id="history" class="history"></section>
+      <div id="empty" class="empty hidden"><div class="empty-icon">✦</div><h3>还没有剪贴板记录</h3><p>复制一些文字或图片，它们会自动显示在这里。</p></div>
+    </main>
+  </div>
+  <div id="noteDialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <button class="modal-backdrop" data-note-close aria-label="关闭备注窗口"></button>
+    <section class="modal-panel">
+      <div class="modal-heading"><div><p class="eyebrow">CLIP NOTE</p><h2 id="noteTitle">编辑备注</h2></div><button class="modal-x" data-note-close aria-label="关闭">×</button></div>
+      <p id="notePreview" class="note-preview"></p>
+      <label class="note-label" for="noteInput">备注内容</label>
+      <textarea id="noteInput" rows="4" maxlength="500" placeholder="写下这条内容的用途或补充说明…"></textarea>
+      <div class="modal-actions"><button class="modal-cancel" data-note-close>取消</button><button id="saveNoteBtn" class="modal-save">保存备注</button></div>
+    </section>
+  </div>
+  <div id="retentionDialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="retentionTitle">
+    <button class="modal-backdrop" data-retention-close aria-label="关闭保留设置"></button>
+    <section class="modal-panel compact-panel">
+      <div class="modal-heading"><div><p class="eyebrow">RETENTION</p><h2 id="retentionTitle">普通记录保留时间</h2></div><button class="modal-x" data-retention-close aria-label="关闭">×</button></div>
+      <p class="retention-help">超过设定时间的普通记录会自动删除，永久保存的记录不会过期。</p>
+      <label class="note-label" for="retentionInput">保留天数</label>
+      <div class="days-input"><input id="retentionInput" type="number" min="1" max="3650" step="1" /><span>天</span></div>
+      <div class="modal-actions"><button class="modal-cancel" data-retention-close>取消</button><button id="saveRetentionBtn" class="modal-save">保存设置</button></div>
+    </section>
+  </div>
+  <dialog id="clipPreviewDialog" class="clip-preview-dialog" aria-labelledby="clipPreviewTitle">
+    <div class="modal-heading">
+      <h2 id="clipPreviewTitle">完整预览</h2>
+      <button id="clipPreviewClose" class="modal-x" type="button" aria-label="关闭" autofocus>×</button>
+    </div>
+    <div class="clip-preview-body" tabindex="0" aria-label="剪贴板内容和备注">
+      <pre id="clipPreviewText" class="clip-preview-text" hidden></pre>
+      <img id="clipPreviewImage" class="clip-preview-image" alt="剪贴板图片" hidden />
+      <p id="clipPreviewNote" class="clip-preview-note" hidden></p>
+    </div>
+    <div class="modal-actions">
+      <button id="clipPreviewCopy" class="modal-save" type="button">复制</button>
+    </div>
+  </dialog>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "name": "blueclip",
+  "version": "0.1.0",
+  "description": "A simple Windows clipboard history manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.blueclip.app",
+    "productName": "BlueClip",
+    "artifactName": "BlueClip-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "icon": "icon.png",
+    "files": [
+      "main.js",
+      "backup.js",
+      "startup.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "note-modal.css",
+      "icon.png"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "BlueClip.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "koffi": "3.3.8"
+  }
+}
